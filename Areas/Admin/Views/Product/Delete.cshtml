@@ -1,0 +1,73 @@
+@model _2387701131_NguyenPhiPhuc_TH4.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold text-dark mb-1">Xóa sản phẩm</h2>
+    <p class="text-muted mb-0">Xác nhận xóa sản phẩm khỏi hệ thống</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card admin-card border-danger border-opacity-25">
+            <div class="card-header bg-danger bg-opacity-10 border-danger border-opacity-25">
+                <h5 class="mb-0 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Xác nhận xóa sản phẩm
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <div>Hành động này không thể hoàn tác. Sản phẩm sẽ bị xóa vĩnh viễn.</div>
+                </div>
+
+                <div class="d-flex gap-4 align-items-start">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Name" class="rounded border"
+                             style="width:120px;height:120px;object-fit:cover;" />
+                    }
+                    <div>
+                        <table class="table table-borderless mb-0">
+                            <tr>
+                                <td class="fw-semibold text-muted pe-3" style="width:120px;">Tên sản phẩm:</td>
+                                <td class="fw-bold">@Model.Name</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-muted pe-3">Giá:</td>
+                                <td class="text-success fw-semibold">@Model.Price.ToString("N0") ₫</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-muted pe-3">Danh mục:</td>
+                                <td>@(Model.Category?.Name ?? "Chưa phân loại")</td>
+                            </tr>
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                <tr>
+                                    <td class="fw-semibold text-muted pe-3">Mô tả:</td>
+                                    <td>@Model.Description</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <form asp-area="Admin" asp-controller="Product" asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash3 me-1"></i>Xác nhận xóa
+                        </button>
+                        <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

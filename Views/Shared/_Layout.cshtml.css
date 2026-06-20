@@ -1,0 +1,7 @@
+/* This file is intentionally minimal - all styles moved to site.css for better maintainability */
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}

@@ -1,0 +1,165 @@
+@model _2387701131_NguyenPhiPhuc_TH4.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold text-dark mb-1">Chỉnh sửa sản phẩm</h2>
+    <p class="text-muted mb-0">Cập nhật thông tin sản phẩm: <strong>@Model.Name</strong></p>
+</div>
+
+<div class="card admin-card">
+    <div class="card-body p-4">
+        <form asp-area="Admin" asp-controller="Product" asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3">
+                <!-- Tên sản phẩm -->
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label fw-semibold">Tên sản phẩm <span class="text-danger">*</span></label>
+                    <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <!-- Danh mục -->
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label asp-for="CategoryId" class="form-label fw-semibold mb-0">Danh mục <span class="text-danger">*</span></label>
+                        <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="text-decoration-none small">
+                            <i class="bi bi-plus-circle"></i> Thêm danh mục mới
+                        </a>
+                    </div>
+                    <select asp-for="CategoryId" asp-items="@(ViewBag.Categories as SelectList)" class="form-select">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <!-- Giá -->
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label fw-semibold">Giá (₫) <span class="text-danger">*</span></label>
+                    <input asp-for="Price" class="form-control" type="number" step="any" min="0" placeholder="Nhập giá sản phẩm" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <!-- Mô tả -->
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label fw-semibold">Mô tả</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả sản phẩm"></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <!-- Ảnh đại diện hiện tại -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ảnh đại diện</label>
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="mb-2">
+                            <p class="text-muted small mb-1">Ảnh hiện tại:</p>
+                            <img src="@Model.ImageUrl" alt="@Model.Name" class="rounded border"
+                                 style="max-width:200px;max-height:200px;object-fit:cover;" />
+                        </div>
+                    }
+                    <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" onchange="previewMainImage(event)" />
+                    <small class="text-muted">Chọn ảnh mới để thay thế ảnh hiện tại (bỏ trống nếu không đổi)</small>
+                    <div class="mt-2">
+                        <img id="mainImagePreview" src="#" alt="Preview" class="rounded border"
+                             style="max-width:200px;max-height:200px;display:none;object-fit:cover;" />
+                    </div>
+                </div>
+
+                <!-- Ảnh chi tiết hiện tại -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ảnh chi tiết</label>
+                    @if (Model.ProductImages != null && Model.ProductImages.Any())
+                    {
+                        <div class="mb-2">
+                            <p class="text-muted small mb-1">Ảnh chi tiết hiện tại:</p>
+                            <div class="d-flex flex-wrap gap-2" id="existingDetailImages">
+                                @foreach (var img in Model.ProductImages)
+                                {
+                                    <div class="position-relative" id="detail-img-@img.Id">
+                                        <img src="@img.ImageUrl" alt="Detail" class="rounded border"
+                                             style="width:100px;height:100px;object-fit:cover;" />
+                                        <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0"
+                                                style="width:24px;height:24px;font-size:12px;line-height:1;"
+                                                onclick="deleteDetailImage(@img.Id)" title="Xóa ảnh">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    <input type="file" name="DetailImages" id="DetailImages" class="form-control" accept="image/*" multiple onchange="previewDetailImages(event)" />
+                    <small class="text-muted">Chọn thêm ảnh chi tiết mới</small>
+                    <div id="detailImagePreviewContainer" class="d-flex flex-wrap gap-2 mt-2"></div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-admin-primary">
+                    <i class="bi bi-check-lg me-1"></i>Lưu thay đổi
+                </button>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg me-1"></i>Hủy
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewMainImage(event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var img = document.getElementById('mainImagePreview');
+                img.src = reader.result;
+                img.style.display = 'block';
+            };
+            if (event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        function previewDetailImages(event) {
+            var container = document.getElementById('detailImagePreviewContainer');
+            container.innerHTML = '';
+            var files = event.target.files;
+            for (var i = 0; i < files.length; i++) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'rounded border';
+                    img.style.cssText = 'width:100px;height:100px;object-fit:cover;';
+                    container.appendChild(img);
+                };
+                reader.readAsDataURL(files[i]);
+            }
+        }
+
+        function deleteDetailImage(imageId) {
+            if (!confirm('Bạn có chắc muốn xóa ảnh này?')) return;
+
+            $.ajax({
+                url: '/Admin/Product/DeleteImageAjax/' + imageId,
+                type: 'POST',
+                success: function (result) {
+                    var imgDiv = document.getElementById('detail-img-' + imageId);
+                    if (imgDiv) {
+                        imgDiv.remove();
+                    }
+                },
+                error: function () {
+                    alert('Có lỗi xảy ra khi xóa ảnh. Vui lòng thử lại.');
+                }
+            });
+        }
+    </script>
+}

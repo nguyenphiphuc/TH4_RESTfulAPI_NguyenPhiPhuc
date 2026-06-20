@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Chính sách bảo mật";
+}
+
+<!-- Hero Section -->
+<section class="hero-section" style="padding: 3rem 0 2rem;">
+    <div class="container">
+        <h1 class="hero-title" style="font-size: 2rem;">
+            <i class="bi bi-shield-check"></i> Chính Sách Bảo Mật
+        </h1>
+        <p class="hero-subtitle">Chúng tôi cam kết bảo vệ quyền riêng tư của bạn</p>
+    </div>
+</section>
+
+<div class="container page-content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item active">Chính sách bảo mật</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-wrapper">
+                <h4 style="font-weight: 700; color: var(--gray-800); margin-bottom: 1rem;">
+                    <i class="bi bi-lock-fill" style="color: var(--primary);"></i> Bảo mật thông tin
+                </h4>
+                <p style="color: var(--gray-600); line-height: 1.8;">
+                    Ứng dụng _2387701131_NguyenPhiPhuc_TH4 Store được xây dựng như một dự án thực hành trong môn học Lập trình Web.
+                    Mọi dữ liệu được lưu trữ cục bộ trên SQL Server LocalDB và không được chia sẻ với bất kỳ bên thứ ba nào.
+                </p>
+                <hr style="border-color: var(--gray-200);" />
+                <h5 style="font-weight: 600; color: var(--gray-700);">
+                    <i class="bi bi-person-lock"></i> Xác thực người dùng
+                </h5>
+                <p style="color: var(--gray-600); line-height: 1.8;">
+                    Hệ thống sử dụng ASP.NET Core Identity để quản lý tài khoản người dùng với mã hóa mật khẩu tiêu chuẩn công nghiệp.
+                </p>
+                <div class="d-flex gap-2 mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary-custom">
+                        <i class="bi bi-house-door"></i> Về trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

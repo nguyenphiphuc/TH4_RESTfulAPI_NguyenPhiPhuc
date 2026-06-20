@@ -1,0 +1,88 @@
+@model IEnumerable<_2387701131_NguyenPhiPhuc_TH4.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Quản lý Sản phẩm</h2>
+        <p class="text-muted mb-0">Danh sách tất cả sản phẩm trong hệ thống</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Product" asp-action="Add" class="btn btn-admin-primary">
+        <i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm
+    </a>
+</div>
+
+<div class="admin-table">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th style="width:60px;">STT</th>
+                <th style="width:80px;">Ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá</th>
+                <th>Danh mục</th>
+                <th style="width:160px;" class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                var stt = 0;
+                @foreach (var item in Model)
+                {
+                    stt++;
+                    <tr>
+                        <td class="fw-semibold text-muted">@stt</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.Name"
+                                     class="rounded" style="width:50px;height:50px;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center"
+                                     style="width:50px;height:50px;">
+                                    <i class="bi bi-image text-muted"></i>
+                                </div>
+                            }
+                        </td>
+                        <td class="fw-semibold">@item.Name</td>
+                        <td>
+                            <span class="text-success fw-semibold">
+                                @item.Price.ToString("N0") ₫
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary">
+                                @(item.Category?.Name ?? "Chưa phân loại")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary me-1" title="Chỉnh sửa">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-danger" title="Xóa">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        Chưa có sản phẩm nào.
+                        <a asp-area="Admin" asp-controller="Product" asp-action="Add" class="text-decoration-none">Thêm sản phẩm mới</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="_2387701131_NguyenPhiPhuc_TH4 - Hệ thống quản lý sản phẩm ASP.NET Core MVC" />
+    <title>@ViewData["Title"] - Quản Lý Sản Phẩm _2387701131_NguyenPhiPhuc_TH4</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_2387701131_NguyenPhiPhuc_TH4.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Product" asp-action="Index">
+                    <i class="bi bi-box-seam-fill"></i> _2387701131_NguyenPhiPhuc_TH4 Store
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door"></i> Trang chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Product" asp-action="Index">
+                                <i class="bi bi-grid-3x3-gap"></i> Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="ProductApiUi" asp-action="Index">
+                                <i class="bi bi-braces"></i> API Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                                <i class="bi bi-shield-check"></i> Chính sách
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="ShoppingCart" asp-action="Index">
+                                <i class="bi bi-cart3"></i> Giỏ hàng
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="login-partial">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Spacer for fixed navbar -->
+    <div style="height: 70px;"></div>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <span>
+                    <i class="bi bi-code-slash"></i> &copy; 2026 - <strong>_2387701131_NguyenPhiPhuc_TH4 Store</strong> | Nguyễn Phi Phúc - 2387701131
+                </span>
+                <span>
+                    <a asp-controller="Home" asp-action="Privacy">
+                        <i class="bi bi-shield-lock"></i> Chính sách bảo mật
+                    </a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

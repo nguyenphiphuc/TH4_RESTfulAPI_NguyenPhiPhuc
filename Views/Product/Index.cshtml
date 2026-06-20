@@ -1,0 +1,161 @@
+@model IEnumerable<_2387701131_NguyenPhiPhuc_TH4.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="bi bi-lightning-charge-fill"></i> Hệ thống quản lý sản phẩm
+        </div>
+        <h1 class="hero-title">
+            <i class="bi bi-box-seam"></i> Danh Sách Sản Phẩm
+        </h1>
+        <p class="hero-subtitle">Quản lý toàn bộ sản phẩm trong hệ thống một cách dễ dàng và hiệu quả</p>
+    </div>
+</section>
+
+<div class="container page-content">
+    <!-- Stats Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card stat-primary">
+                <div class="stat-number">@Model.Count()</div>
+                <div class="stat-label"><i class="bi bi-box-seam"></i> Tổng sản phẩm</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card stat-success">
+                <div class="stat-number">@Model.Select(p => p.CategoryId).Distinct().Count()</div>
+                <div class="stat-label"><i class="bi bi-tags"></i> Danh mục</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card stat-warning">
+                <div class="stat-number">@(Model.Any() ? Model.Average(p => p.Price).ToString("N0") : "0")</div>
+                <div class="stat-label"><i class="bi bi-cash-stack"></i> Giá trung bình (VNĐ)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-custom mb-0">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                    <li class="breadcrumb-item active">Sản phẩm</li>
+                </ol>
+            </nav>
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="d-flex gap-2">
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-custom">
+                    <i class="bi bi-tags"></i> Quản lý danh mục
+                </a>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Add" class="btn btn-primary-custom">
+                    <i class="bi bi-plus-lg"></i> Thêm sản phẩm mới
+                </a>
+            </div>
+        }
+    </div>
+
+    <!-- Product Table -->
+    @if (Model.Any())
+    {
+        <div class="table-wrapper">
+            <table class="table table-custom">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-hash"></i> STT</th>
+                        <th><i class="bi bi-image"></i> Ảnh</th>
+                        <th><i class="bi bi-box"></i> Tên sản phẩm</th>
+                        <th><i class="bi bi-cash-coin"></i> Giá bán</th>
+                        <th><i class="bi bi-card-text"></i> Mô tả</th>
+                        <th><i class="bi bi-bookmark"></i> Danh mục</th>
+                        <th><i class="bi bi-gear"></i> Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int stt = 1; }
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border" style="font-size: 0.85rem;">@stt</span>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl" alt="@product.Name"
+                                         class="product-thumbnail" />
+                                }
+                                else
+                                {
+                                    <div class="product-thumbnail-placeholder">
+                                        <i class="bi bi-image" style="font-size: 1.2rem; color: var(--gray-400);"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <div class="product-name">
+                                    <a asp-action="Details" asp-route-id="@product.Id" style="text-decoration: none; color: inherit; font-weight: 700; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='inherit'">@product.Name</a>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="price-tag">
+                                    <i class="bi bi-tag-fill"></i> @product.Price.ToString("N0") ₫
+                                </span>
+                            </td>
+                            <td>
+                                <span class="description-text" title="@product.Description">
+                                    @(string.IsNullOrEmpty(product.Description) ? "Chưa có mô tả" : product.Description)
+                                </span>
+                            </td>
+                            <td>
+                                <span class="category-badge">
+                                    <i class="bi bi-tag"></i> @(product.Category?.Name ?? "Không xác định")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@product.Id" asp-route-quantity="1"
+                                       class="btn btn-sm" style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease; text-decoration: none;" title="Thêm vào giỏ hàng">
+                                        <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-details-custom" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; border: none; padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; transition: all 0.2s ease; text-decoration: none;" title="Chi tiết sản phẩm">
+                                        <i class="bi bi-info-circle"></i> Chi tiết
+                                    </a>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@product.Id" class="btn btn-edit-custom" title="Sửa sản phẩm">
+                                            <i class="bi bi-pencil-square"></i> Sửa
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger-custom" title="Xóa sản phẩm">
+                                            <i class="bi bi-trash3"></i> Xóa
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                        stt++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrapper">
+            <div class="empty-state">
+                <div class="empty-state-icon">📭</div>
+                <p class="empty-state-text">Chưa có sản phẩm nào trong hệ thống</p>
+                <a asp-action="Add" class="btn btn-primary-custom mt-3">
+                    <i class="bi bi-plus-lg"></i> Thêm sản phẩm đầu tiên
+                </a>
+            </div>
+        </div>
+    }
+</div>

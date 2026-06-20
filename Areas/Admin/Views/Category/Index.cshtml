@@ -1,0 +1,75 @@
+@model IEnumerable<_2387701131_NguyenPhiPhuc_TH4.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Quản lý Danh mục</h2>
+        <p class="text-muted mb-0">Danh sách tất cả danh mục sản phẩm</p>
+    </div>
+    <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="btn btn-admin-primary">
+        <i class="bi bi-plus-lg me-1"></i>Thêm danh mục
+    </a>
+</div>
+
+<div class="admin-table">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th style="width:60px;">STT</th>
+                <th>Tên danh mục</th>
+                <th style="width:140px;">Số sản phẩm</th>
+                <th style="width:160px;" class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                var stt = 0;
+                @foreach (var item in Model)
+                {
+                    stt++;
+                    <tr>
+                        <td class="fw-semibold text-muted">@stt</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="d-inline-flex align-items-center justify-content-center rounded bg-primary bg-opacity-10"
+                                      style="width:36px;height:36px;">
+                                    <i class="bi bi-tag text-primary"></i>
+                                </span>
+                                <span class="fw-semibold">@item.Name</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-info bg-opacity-10 text-info">
+                                @(item.Products?.Count ?? 0) sản phẩm
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-area="Admin" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary me-1" title="Chỉnh sửa">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="Category" asp-action="Delete" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-danger" title="Xóa">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        Chưa có danh mục nào.
+                        <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="text-decoration-none">Thêm danh mục mới</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

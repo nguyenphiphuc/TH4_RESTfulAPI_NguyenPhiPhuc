@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold text-dark">Chào mừng đến trang Quản trị! 👋</h2>
+    <p class="text-muted">Quản lý sản phẩm, danh mục và nội dung website từ đây.</p>
+</div>
+
+<div class="row g-4">
+    <!-- Product Management Card -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card admin-card h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10"
+                          style="width:64px;height:64px;">
+                        <i class="bi bi-box-seam text-primary fs-2"></i>
+                    </span>
+                </div>
+                <h5 class="card-title fw-bold">Quản lý Sản phẩm</h5>
+                <p class="card-text text-muted">Thêm, sửa, xóa và quản lý tất cả sản phẩm trong cửa hàng.</p>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-admin-primary mt-2">
+                    <i class="bi bi-arrow-right me-1"></i>Xem sản phẩm
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Management Card -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card admin-card h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10"
+                          style="width:64px;height:64px;">
+                        <i class="bi bi-tags text-success fs-2"></i>
+                    </span>
+                </div>
+                <h5 class="card-title fw-bold">Quản lý Danh mục</h5>
+                <p class="card-text text-muted">Tạo và quản lý các danh mục sản phẩm cho cửa hàng.</p>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-success mt-2">
+                    <i class="bi bi-arrow-right me-1"></i>Xem danh mục
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Card -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card admin-card h-100">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-10"
+                          style="width:64px;height:64px;">
+                        <i class="bi bi-graph-up-arrow text-warning fs-2"></i>
+                    </span>
+                </div>
+                <h5 class="card-title fw-bold">Tổng quan</h5>
+                <p class="card-text text-muted">Xem thống kê và tổng quan hoạt động của cửa hàng.</p>
+                <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-warning text-white mt-2">
+                    <i class="bi bi-bar-chart me-1"></i>Xem thống kê
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card admin-card">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2"></i>Hướng dẫn nhanh</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="badge bg-primary rounded-circle p-2">1</span>
+                            <div>
+                                <h6 class="fw-bold mb-1">Thêm danh mục</h6>
+                                <small class="text-muted">Tạo các danh mục để phân loại sản phẩm.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="badge bg-primary rounded-circle p-2">2</span>
+                            <div>
+                                <h6 class="fw-bold mb-1">Thêm sản phẩm</h6>
+                                <small class="text-muted">Thêm sản phẩm mới với hình ảnh và mô tả.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <span class="badge bg-primary rounded-circle p-2">3</span>
+                            <div>
+                                <h6 class="fw-bold mb-1">Quản lý nội dung</h6>
+                                <small class="text-muted">Chỉnh sửa và cập nhật thông tin bất cứ lúc nào.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,237 @@
+@model _2387701131_NguyenPhiPhuc_TH4.Models.Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm mới";
+}
+
+<!-- Hero Section -->
+<section class="hero-section" style="padding: 3rem 0 2rem;">
+    <div class="container">
+        <h1 class="hero-title" style="font-size: 2rem;">
+            <i class="bi bi-plus-circle-fill"></i> Thêm Sản Phẩm Mới
+        </h1>
+        <p class="hero-subtitle">Điền thông tin chi tiết để thêm sản phẩm vào hệ thống</p>
+    </div>
+</section>
+
+<div class="container page-content">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+            <li class="breadcrumb-item active">Thêm mới</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="form-wrapper">
+                <div class="text-center mb-4">
+                    <div style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, #e0e7ff, #ddd6fe); display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 0.5rem;">
+                        📦
+                    </div>
+                    <h4 style="font-weight: 700; color: var(--gray-800);">Thông tin sản phẩm</h4>
+                    <p style="color: var(--gray-500); font-size: 0.9rem;">Vui lòng điền đầy đủ các trường bắt buộc (*)</p>
+                </div>
+
+                <form asp-action="Add" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="border-radius: var(--radius-sm);"></div>
+
+                    <!-- Hàng: Tên sản phẩm và Danh mục -->
+                    <div class="row">
+                        <div class="col-md-7 mb-4">
+                            <label asp-for="Name" class="form-label">
+                                <i class="bi bi-type"></i> Tên sản phẩm <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Name" class="form-control" placeholder="Nhập tên sản phẩm..." />
+                            <span asp-validation-for="Name" class="text-danger" style="font-size: 0.85rem;"></span>
+                        </div>
+                        <div class="col-md-5 mb-4">
+                            <label asp-for="CategoryId" class="form-label">
+                                <i class="bi bi-bookmark"></i> Danh mục <span class="text-danger">*</span>
+                            </label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="@(ViewBag.Categories as SelectList)">
+                                <option value="">-- Chọn danh mục --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger" style="font-size: 0.85rem;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Hàng: Giá thành -->
+                    <div class="mb-4">
+                        <label asp-for="Price" class="form-label">
+                            <i class="bi bi-cash-coin"></i> Giá thành (VNĐ) <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                            <input asp-for="Price" type="number" step="any" min="0" class="form-control" placeholder="0" />
+                            <span class="input-group-text" style="background: var(--gray-100); border: 2px solid var(--gray-200); border-left: none; font-weight: 600; color: var(--gray-600);">₫</span>
+                        </div>
+                        <span asp-validation-for="Price" class="text-danger" style="font-size: 0.85rem;"></span>
+                    </div>
+
+                    <!-- Mô tả sản phẩm -->
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label">
+                            <i class="bi bi-card-text"></i> Mô tả sản phẩm
+                        </label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả chi tiết về sản phẩm..." style="resize: vertical;"></textarea>
+                        <span asp-validation-for="Description" class="text-danger" style="font-size: 0.85rem;"></span>
+                    </div>
+
+                    <div class="row">
+                        <!-- Cột: Tải ảnh đại diện -->
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label font-bold" style="font-weight: 600;">
+                                <i class="bi bi-image-fill" style="color: var(--primary);"></i> Ảnh đại diện sản phẩm (1 ảnh)
+                            </label>
+                            <div class="upload-area" id="uploadArea" onclick="document.getElementById('ImageFile').click();" style="min-height: 180px;">
+                                <div id="uploadPlaceholder">
+                                    <div style="font-size: 2.2rem; margin-bottom: 0.5rem; opacity: 0.5;">📷</div>
+                                    <p style="color: var(--gray-500); margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 600;">Nhấn / kéo thả ảnh đại diện</p>
+                                    <p style="color: var(--gray-400); font-size: 0.75rem; margin-bottom: 0;">PNG, JPG, WEBP</p>
+                                </div>
+                                <img id="imagePreview" src="#" alt="Preview" style="display: none; max-height: 140px; border-radius: 8px; object-fit: contain;" />
+                            </div>
+                            <input type="file" id="ImageFile" name="ImageFile" accept="image/*" style="display: none;" onchange="previewImage(this);" />
+                            <button type="button" id="removeImageBtn" class="btn btn-sm mt-2" style="display: none; color: var(--danger); font-size: 0.8rem;" onclick="removeImage();">
+                                <i class="bi bi-x-circle"></i> Gỡ ảnh đã chọn
+                            </button>
+                        </div>
+
+                        <!-- Cột: Tải nhiều ảnh chi tiết -->
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label" style="font-weight: 600;">
+                                <i class="bi bi-images" style="color: var(--primary);"></i> Album ảnh chi tiết sản phẩm (nhiều ảnh)
+                            </label>
+                            <div class="upload-area" id="detailUploadArea" onclick="document.getElementById('DetailImages').click();" style="min-height: 180px;">
+                                <div id="detailUploadPlaceholder">
+                                    <div style="font-size: 2.2rem; margin-bottom: 0.5rem; opacity: 0.5;">🖼️</div>
+                                    <p style="color: var(--gray-500); margin-bottom: 0.25rem; font-size: 0.85rem; font-weight: 600;">Chọn / kéo thả nhiều ảnh chi tiết</p>
+                                    <p style="color: var(--gray-400); font-size: 0.75rem; margin-bottom: 0;">Chọn nhiều tệp cùng lúc</p>
+                                </div>
+                                <div id="detailImagePreviewContainer" class="d-flex flex-wrap gap-2 justify-content-center p-2" style="display: none;">
+                                    <!-- Các ảnh preview chi tiết sẽ load vào đây -->
+                                </div>
+                            </div>
+                            <input type="file" id="DetailImages" name="DetailImages" accept="image/*" multiple style="display: none;" onchange="previewMultipleImages(this);" />
+                            <button type="button" id="removeDetailsBtn" class="btn btn-sm mt-2" style="display: none; color: var(--danger); font-size: 0.8rem;" onclick="removeDetailImages();">
+                                <i class="bi bi-x-circle"></i> Gỡ tất cả ảnh chi tiết
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--gray-200); margin: 1.5rem 0;" />
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-success-custom flex-grow-1" style="padding: 0.7rem;">
+                            <i class="bi bi-check-lg"></i> Lưu sản phẩm
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-custom" style="padding: 0.7rem 1.5rem;">
+                            <i class="bi bi-arrow-left"></i> Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Preview ảnh đại diện
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('uploadPlaceholder').style.display = 'none';
+                    document.getElementById('removeImageBtn').style.display = 'inline-block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function removeImage() {
+            document.getElementById('ImageFile').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('uploadPlaceholder').style.display = 'block';
+            document.getElementById('removeImageBtn').style.display = 'none';
+        }
+
+        // Preview nhiều ảnh chi tiết
+        function previewMultipleImages(input) {
+            var container = document.getElementById('detailImagePreviewContainer');
+            var placeholder = document.getElementById('detailUploadPlaceholder');
+            var removeBtn = document.getElementById('removeDetailsBtn');
+            
+            container.innerHTML = ''; // Clear cũ
+
+            if (input.files && input.files.length > 0) {
+                placeholder.style.display = 'none';
+                container.style.display = 'flex';
+                removeBtn.style.display = 'inline-block';
+
+                for (let i = 0; i < input.files.length; i++) {
+                    let reader = new FileReader();
+                    reader.onload = function (e) {
+                        let div = document.createElement('div');
+                        div.style.width = '60px';
+                        div.style.height = '60px';
+                        div.style.borderRadius = '6px';
+                        div.style.overflow = 'hidden';
+                        div.style.border = '1px solid var(--gray-200)';
+                        div.style.position = 'relative';
+
+                        let img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.width = '100%';
+                        img.style.height = '100%';
+                        img.style.objectFit = 'cover';
+
+                        div.appendChild(img);
+                        container.appendChild(div);
+                    };
+                    reader.readAsDataURL(input.files[i]);
+                }
+            } else {
+                removeDetailImages();
+            }
+        }
+
+        function removeDetailImages() {
+            document.getElementById('DetailImages').value = '';
+            document.getElementById('detailImagePreviewContainer').innerHTML = '';
+            document.getElementById('detailImagePreviewContainer').style.display = 'none';
+            document.getElementById('detailUploadPlaceholder').style.display = 'block';
+            document.getElementById('removeDetailsBtn').style.display = 'none';
+        }
+
+        // Xử lý kéo thả Drag & Drop cho cả 2 vùng
+        setupDragAndDrop('uploadArea', 'ImageFile', previewImage);
+        setupDragAndDrop('detailUploadArea', 'DetailImages', previewMultipleImages);
+
+        function setupDragAndDrop(areaId, inputId, callback) {
+            var area = document.getElementById(areaId);
+            var input = document.getElementById(inputId);
+
+            area.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary)';
+                this.style.background = '#eef2ff';
+            });
+            area.addEventListener('dragleave', function (e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--gray-300)';
+                this.style.background = 'var(--gray-50)';
+            });
+            area.addEventListener('drop', function (e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--gray-300)';
+                this.style.background = 'var(--gray-50)';
+                input.files = e.dataTransfer.files;
+                callback(input);
+            });
+        }
+    </script>
+}

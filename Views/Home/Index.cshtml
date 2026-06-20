@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- Hero Section -->
+<section class="hero-section" style="padding: 5rem 0 4rem;">
+    <div class="container text-center">
+        <div class="hero-badge">
+            <i class="bi bi-stars"></i> ASP.NET Core MVC - Bài Thực Hành 3
+        </div>
+        <h1 class="hero-title" style="font-size: 3rem;">
+            Chào mừng đến với <span style="background: linear-gradient(135deg, #06b6d4, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">_2387701131_NguyenPhiPhuc_TH4 Store</span>
+        </h1>
+        <p class="hero-subtitle" style="font-size: 1.2rem; max-width: 600px; margin: 1rem auto 2rem;">
+            Hệ thống quản lý sản phẩm hiện đại được xây dựng bằng ASP.NET Core MVC với Entity Framework Core
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap" style="position: relative; z-index: 1;">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary-custom btn-lg">
+                <i class="bi bi-grid-3x3-gap-fill"></i> Xem sản phẩm
+            </a>
+            <a asp-controller="Product" asp-action="Add" class="btn btn-outline-custom btn-lg" style="border-color: rgba(255,255,255,0.3); color: #fff;">
+                <i class="bi bi-plus-circle"></i> Thêm mới
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="container page-content">
+    <!-- Features Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center h-100">
+                <div style="width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #e0e7ff, #ddd6fe); display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
+                    📦
+                </div>
+                <h5 style="font-weight: 700; color: var(--gray-800);">Quản lý sản phẩm</h5>
+                <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0;">
+                    Thêm, sửa, xóa và xem danh sách sản phẩm với giao diện trực quan
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center h-100">
+                <div style="width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #d1fae5, #a7f3d0); display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
+                    🏷️
+                </div>
+                <h5 style="font-weight: 700; color: var(--gray-800);">Phân loại danh mục</h5>
+                <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0;">
+                    Tổ chức sản phẩm theo danh mục để dễ dàng tìm kiếm và quản lý
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-custom p-4 text-center h-100">
+                <div style="width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #fef3c7, #fde68a); display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem;">
+                    🔐
+                </div>
+                <h5 style="font-weight: 700; color: var(--gray-800);">Xác thực & Phân quyền</h5>
+                <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0;">
+                    Tích hợp ASP.NET Identity với đăng nhập, đăng ký và phân quyền Role
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="card-custom p-4">
+        <h5 style="font-weight: 700; color: var(--gray-800); margin-bottom: 1rem;">
+            <i class="bi bi-cpu"></i> Công nghệ sử dụng
+        </h5>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="category-badge">.NET 10</span>
+            <span class="category-badge">ASP.NET Core MVC</span>
+            <span class="category-badge">Entity Framework Core</span>
+            <span class="category-badge">SQL Server LocalDB</span>
+            <span class="category-badge">ASP.NET Identity</span>
+            <span class="category-badge">Bootstrap 5</span>
+            <span class="category-badge">Repository Pattern</span>
+        </div>
+    </div>
+</div>
